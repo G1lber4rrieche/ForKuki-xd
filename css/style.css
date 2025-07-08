@@ -1,0 +1,75 @@
+body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  background: linear-gradient(to bottom, #1c1c1c, #1a0077);
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  overflow: hidden;
+  position: relative;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: -10;
+}
+
+h1 {
+  font-size: 2em;
+  color: #c5a3ff;
+  animation: fadeIn 1.5s ease-in-out;
+  opacity: 1;
+  z-index: 4;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 1.2em;
+  background-color: #dfdfdf;
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.gif {
+  width: 200px;
+  margin-top: 20px;
+  display: none;
+  z-index: 3;
+}
+
+/* Galletas flotantes */
+.cookie {
+  position: absolute;
+  top: calc(10% + (80% * var(--i)));
+  left: -60px;
+  width: 100px;
+  height: 100px;
+  background-image: url('https://media.tenor.com/4WFS40eRCh8AAAAi/cookie.gif');
+  background-size: cover;
+  opacity: 0.7;
+  z-index:-5;
+}
+
+.cookie.animar {
+  animation: floatCookies 25s linear infinite;
+  animation-delay: calc(var(--i) * 4s);
+}
+
+
+@keyframes floatCookies {
+  from {
+    left: -60px;
+  }
+  to {
+    left: 100vw;
+  }
+}
